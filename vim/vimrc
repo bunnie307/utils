@@ -1,0 +1,86 @@
+" === 기본 ===
+set nocompatible
+set encoding=utf-8
+set fileencoding=utf-8
+
+" === 검색 ===
+set hlsearch
+set incsearch
+set ignorecase
+set smartcase
+
+" === 들여쓰기 (기본값 4칸 스페이스) ===
+set tabstop=4
+set shiftwidth=4
+set softtabstop=4
+set expandtab
+set autoindent
+set smartindent
+
+" === UI ===
+set number
+set cursorline
+set showmatch
+set wildmenu
+set laststatus=2
+syntax on
+
+" === 백업/스왑/undo ===
+set nobackup
+set nowritebackup
+set directory=~/.vim/swap//
+set undofile
+set undodir=~/.vim/undo//
+
+" === 클립보드 ===
+set clipboard=unnamed
+
+" === 스크롤 ===
+set scrolloff=5
+
+" === 줄 처리 ===
+set wrap
+set linebreak
+
+" === 후행 공백 시각화 ===
+set list
+set listchars=trail:·,tab:▸\
+
+" === 기타 ===
+set backspace=indent,eol,start
+set hidden
+set belloff=all
+set ttimeoutlen=10
+
+" === 키 매핑 ===
+nnoremap <leader>h :nohlsearch<CR>
+
+nnoremap <C-h> <C-w>h
+nnoremap <C-j> <C-w>j
+nnoremap <C-k> <C-w>k
+nnoremap <C-l> <C-w>l
+
+" === 저장 시 후행 공백 자동 제거 ===
+autocmd BufWritePre * %s/\s\+$//e
+
+" === 언어별 들여쓰기 ===
+augroup FileTypeIndent
+  autocmd!
+  autocmd FileType html,css,javascript,typescript,typescriptreact,javascriptreact,json,yaml
+    \ setlocal tabstop=2 shiftwidth=2 softtabstop=2 expandtab
+  autocmd FileType go
+    \ setlocal tabstop=4 shiftwidth=4 softtabstop=0 noexpandtab
+augroup END
+
+" === 플러그인 (vim-plug) ===
+call plug#begin('~/.vim/plugged')
+
+Plug 'leafgarland/typescript-vim'
+Plug 'tomlion/vim-solidity'
+Plug 'morhetz/gruvbox'
+
+call plug#end()
+
+" === 테마 ===
+set background=dark
+colorscheme gruvbox
